@@ -1,0 +1,395 @@
+/* ================================
+   styles.css — CORRESPONDE AO HTML
+   Tema: retrô / papel envelhecido / serif decorativa
+   ================================ */
+
+/* Fonte retrô + serif decorativa */
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:wght@400;600;700&display=swap');
+
+* {
+    font-size: large;
+}
+
+:root{
+  --branco: #fffdf8;
+  --off-white: #FBF5EE;
+  --paper-tone: #f6efe6;
+  --marrom-escuro: #3b2a21;   /* texto principal */
+  --marrom: #5a3825;          /* blocos / bordas */
+  --laranja: #e07a5f;         /* destaque */
+  --laranja-escuro: #cf5b44;
+  --linha: #e7d6c9;
+  --sombra-escura: rgba(0,0,0,0.28);
+  --sombra-clara: rgba(0,0,0,0.06);
+  --max-width: 1100px;
+  --radius: 12px;
+  --pad: 1rem;
+}
+
+/* Reset básico */
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: 'Cormorant Garamond', serif;
+  background-color: var(--off-white);
+  /* textura de papel (externa) */
+  background-image: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+  color: var(--marrom-escuro);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.8;
+  font-size:16px;
+}
+
+/* CONTAINER usado no HTML */
+.container{
+  width: min(var(--max-width), 94vw);
+  margin-inline: auto;
+  padding-inline: clamp(.75rem, 2.5vw, 1.25rem);
+}
+
+/* Skip link (acessibilidade) */
+.skip-link{
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus{
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: .5rem .75rem;
+  background: var(--laranja);
+  color: white;
+  border-radius: 6px;
+  box-shadow: 0 8px 26px var(--sombra-escura);
+  z-index:9999;
+  text-decoration: none;
+}
+
+/* =========================
+   HEADER / NAV
+   ========================= */
+.site-header{
+  background: linear-gradient(180deg,#5a3825 0%, #46291f 100%);
+  color: white;
+  padding: 34px 0;
+  border-bottom: 6px double var(--laranja);
+  box-shadow: inset 0 -8px 20px rgba(0,0,0,0.45);
+}
+.site-header .brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.4rem;
+}
+.site-title{
+  font-family: 'Special Elite', cursive;
+  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
+  margin: 0;
+  color: #fffefb;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+}
+.site-subtitle{
+  margin: 0;
+  color: #ffe8db;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* main-nav (no HTML existe: <nav class="main-nav container">) */
+nav.main-nav.container{
+  margin-top: 12px;
+  padding-bottom: 6px;
+}
+.main-nav ul{
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display:flex;
+  gap: 10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.main-nav a{
+  color: #fffdf8;
+  text-decoration: none;
+  padding: .45rem .85rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.03));
+  border: 1px solid rgba(255,255,255,0.06);
+  font-weight: 600;
+  transition: transform .12s ease, background .12s ease, color .12s ease;
+}
+.main-nav a:hover,
+.main-nav a:focus{
+  transform: translateY(-2px);
+  background: var(--laranja);
+  color: white;
+  border-color: var(--laranja-escuro);
+  outline: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   MAIN / SECTIONS
+   ========================= */
+main#conteudo{ padding: 18px 0 42px; }
+
+/* Aplica-se a <section class="section"> do HTML */
+.section{
+  margin: 2.4rem 0;
+  padding: 0;
+}
+
+/* Para blocos maiores (alguns trechos poderiam ter content-section) */
+.content-section{
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,250,244,0.96));
+  border: 1px solid var(--linha);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 10px 28px var(--sombra-clara);
+  margin-bottom: 1.6rem;
+}
+
+/* Cabeçalhos de seção (usadas as tags h2 com ids no HTML) */
+.section h2,
+.content-section h2{
+  font-family: 'Special Elite', cursive;
+  font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+  color: var(--marrom);
+  margin: 0 0 .9rem 0;
+  display: inline-block;
+  border-bottom: 3px dashed var(--laranja);
+  padding-bottom: .25rem;
+  letter-spacing: .8px;
+}
+
+/* Parágrafos — usados por todo o HTML */
+.section p,
+.content-section p{
+  margin: 0 0 1rem 0;
+  color: var(--marrom-escuro);
+  font-size: 1.03rem;
+  text-align: justify;
+}
+
+/* Pequeno destaque / lead (se utilizar) */
+.lead{ font-size:1.08rem; color:#563b33; margin-bottom:.9rem; }
+
+/* =========================
+   HERO FIGURE / IMAGENS
+   ========================= */
+.hero-figure{
+  display:block;
+  margin: 1.1rem 0;
+  text-align:center;
+}
+.hero-figure img{
+  width:100%;
+  max-width:520px;
+  height:auto;
+  border-radius: 10px;
+  border: 3px solid var(--marrom);
+  box-shadow: 6px 8px 24px var(--sombra-escura);
+  filter: sepia(.25) contrast(.95) saturate(.9);
+  display:block;
+  margin-inline: auto;
+}
+.hero-figure figcaption{
+  margin-top:.5rem;
+  color:#6a4d43;
+  font-size:.95rem;
+}
+
+/* doc-figure e museum-figure usados no HTML */
+.doc-figure img,
+.museum-figure img{
+  width:100%;
+  border-radius: 8px;
+  border:2px solid var(--linha);
+  box-shadow: 4px 6px 18px rgba(0,0,0,0.12);
+  filter: sepia(.3);
+}
+.doc-figure figcaption,
+.museum-figure figcaption{ font-size:.95rem; color:#51392f; margin-top:.5rem; }
+
+/* =========================
+   LISTAS E CAIXAS
+   ========================= */
+.aside-note{
+  background: linear-gradient(180deg,#fff6ef,#fff0e6);
+  border-left: 8px solid var(--laranja);
+  padding: 14px;
+  border-radius: 8px;
+  margin: 1rem 0;
+  color:#52362c;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+
+/* quick-factors: <ul class="quick-factors"> */
+.quick-factors{
+  list-style:none;
+  padding:0;
+  margin: .6rem 0 0 0;
+  display:grid;
+  gap:.6rem;
+}
+.quick-factors li{
+  background: var(--paper-tone);
+  padding:.7rem .9rem;
+  border-radius:8px;
+  border:1px solid var(--linha);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+  font-weight:500;
+}
+
+/* figuras / perfis — HTML usa <article class="profile"> repetido */
+article.profile{
+  background: linear-gradient(180deg,#fffaf6,#fff3ec);
+  border:1px solid var(--linha);
+  padding: 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  margin-bottom: .9rem;
+}
+article.profile h3{
+  margin:0 0 .5rem 0;
+  color: var(--marrom);
+  font-size:1.05rem;
+  font-weight:700;
+}
+article.profile p{ margin:0; color:#4b352f; }
+
+/* who-else (aside) */
+aside.who-else{
+  background: linear-gradient(180deg,#fffbf6,#fff6f0);
+  border:1px dashed var(--linha);
+  padding:12px;
+  border-radius:8px;
+  margin-top: 1rem;
+  color:#5b3f36;
+}
+
+/* ========== DETAILS (devassa) ========== */
+/* HTML: <details class="detail-sentenca"> */
+details.detail-sentenca{
+  margin: .8rem 0;
+  border:1px solid var(--linha);
+  background: #fff8f3;
+  border-radius:8px;
+  padding:0.35rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+details.detail-sentenca summary{
+  cursor:pointer;
+  list-style:none;
+  font-weight:700;
+  padding:.6rem .8rem;
+  display:block;
+  border-radius:6px;
+  background: linear-gradient(180deg,#fff9f3,#fff4ee);
+  border:1px solid rgba(0,0,0,0.03);
+}
+details.detail-sentenca[open] summary{
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+}
+details.detail-sentenca p{ padding:.6rem .8rem 1rem .8rem; margin:0; color:#4c352e; }
+
+/* =========================
+   TIMELINE (ol.timeline)
+   ========================= */
+ol.timeline{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:.9rem;
+}
+ol.timeline li{
+  background: linear-gradient(180deg,#fffaf6,#fff3ed);
+  border:1px solid var(--linha);
+  padding:.9rem 1rem;
+  border-radius:8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+}
+ol.timeline li strong{
+  display:block;
+  color: var(--laranja-escuro);
+  margin-bottom:.35rem;
+  font-size:1rem;
+}
+ol.timeline li p{ margin:0; color:#4f3b34; }
+
+/* =========================
+   GLOSSÁRIO (dl dt dd)
+   ========================= */
+dl{ margin:0 0 1rem 0; }
+dl dt{ font-weight:700; color:var(--marrom); margin-top:.6rem; }
+dl dd{ margin: .2rem 0 0 1rem; color:#4f3b34; }
+
+/* =========================
+   FONTES (read-list)
+   ========================= */
+ul.read-list{ margin-left:1rem; }
+ul.read-list li{ margin-bottom:.5rem; }
+
+/* =========================
+   ATIVIDADES / CREDITOS
+   ========================= */
+#atividades ol{ margin-left:1rem; padding-left:.6rem; }
+#atividades li{ margin-bottom:.6rem; }
+
+#creditos p{ color:#4a352d; font-size:.98rem; }
+
+/* =========================
+   RODAPÉ
+   ========================= */
+.site-footer{
+  background: linear-gradient(180deg, #4c2e22, #3a2418);
+  color: #fffdf8;
+  padding: 22px 0;
+  text-align:center;
+  border-top: 4px solid var(--laranja);
+  margin-top: 28px;
+}
+.site-footer p{ margin:0; font-size:.98rem; }
+
+/* =========================
+   ACESSIBILIDADE / FOCO
+   ========================= */
+a:focus, button:focus, summary:focus{
+  outline: 3px solid rgba(224,122,95,0.18);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
+@media (max-width: 880px){
+  .site-header{ padding: 20px 0; }
+  .site-title{ font-size:1.6rem; }
+  .content-section{ padding: 20px; }
+  .hero-figure img{ max-width: 100%; }
+  nav.main-nav.container{ padding-left: .5rem; padding-right: .5rem; }
+}
+@media (max-width:520px){
+  body{ font-size:15px; line-height:1.6; }
+  .section h2{ font-size:1.15rem; }
+  article.profile{ padding:12px; }
+  ol.timeline li{ padding:.75rem; }
+}
+
+/* Pequenas utilitários (usados eventualmente no HTML) */
+.small-muted{ font-size:.92rem; color:#7a5a50; }
+
+p.name:hover {
+    font-size:xx-large;
+}
